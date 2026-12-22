@@ -1,6 +1,6 @@
 # MedBook — Hệ thống quản lý bệnh án và đặt lịch khám bệnh
 
-Đồ án học phần CSE702051 — Thiết kế web nâng cao · Nhóm 03 · Đề tài DT03.
+Đồ án học phần CSE702131 — Đồ án cơ sở Công nghệ Thông tin · Nhóm 06 · Đề tài DT06.
 
 Tài liệu này đủ để một người chưa biết dự án dựng và chạy được hệ thống trên máy sạch trong khoảng 30 phút.
 
@@ -8,11 +8,11 @@ Tài liệu này đủ để một người chưa biết dự án dựng và ch�
 
 | Nội dung | Thông tin |
 |---|---|
-| Học phần | CSE702051 — Thiết kế web nâng cao |
+| Học phần | CSE702131 — Đồ án cơ sở Công nghệ Thông tin |
 | Đơn vị | Khoa Hệ thống thông tin — Trường Công nghệ thông tin — Đại học Phenikaa |
-| Nhóm | Nhóm 03 |
-| Đề tài | Quản lý bệnh án và đặt lịch khám bệnh (DT03) |
-| Repository | https://github.com/hieutruong3705/cse702051-nhom03-medbook |
+| Nhóm | Nhóm 06 |
+| Đề tài | Quản lý bệnh án và đặt lịch khám bệnh (DT06) |
+| Repository | https://github.com/24100040-afk/do-an-co-so |
 | Lớp học phần, thành viên, URL trực tuyến | |
 
 Dữ liệu trong đồ án là dữ liệu mô phỏng phục vụ học tập.
