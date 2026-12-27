@@ -45,7 +45,7 @@ Kiến trúc backend ba tầng Controller → Service → Repository; controller
 Yêu cầu: Git và JDK 21. Maven được tải tự động qua `mvnw`.
 
 ```powershell
-git clone https://github.com/hieutruong3705/cse702051-nhom03-medbook.git
+git clone https:(https://github.com/24100040-afk/do-an-co-so.git)
 cd cse702051-nhom03-medbook
 .\mvnw.cmd spring-boot:run          # Linux, macOS: ./mvnw spring-boot:run
 ```
