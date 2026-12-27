@@ -46,7 +46,7 @@ Yêu cầu: Git và JDK 21. Maven được tải tự động qua `mvnw`.
 
 ```powershell
 git clone https:(https://github.com/24100040-afk/do-an-co-so.git)
-cd cse702051-nhom03-medbook
+cd do-an-co-so
 .\mvnw.cmd spring-boot:run          # Linux, macOS: ./mvnw spring-boot:run
 ```
 
