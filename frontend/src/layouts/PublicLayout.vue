@@ -1,91 +1,159 @@
 <template>
   <div class="flex min-h-screen flex-col bg-slate-50">
-    <!-- Topbar thông tin bệnh viện -->
-    <div
-      class="hidden border-b border-primary-700 bg-primary-700 text-xs text-white/95 md:block"
-    >
-      <div
-        class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8"
-      >
-        <div class="flex items-center gap-6">
-          <span class="inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
-            Hotline: <strong class="font-semibold text-white">1900 1234</strong>
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            Giờ làm việc: Thứ 2 – Chủ nhật (07:30 – 20:00)
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-          Yên Nghĩa, Hà Đông, Hà Nội
+    <!-- Topbar phong cách Bệnh viện Quốc tế -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm">
+      <div class="hidden bg-white md:block">
+        <div
+          class="mx-auto flex max-w-7xl items-stretch justify-between pl-4 sm:pl-6 lg:pl-8"
+        >
+          <!-- Khoảng trắng bên trái tạo góc vát chéo giống ảnh mẫu -->
+          <div class="flex items-center py-2 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-1.5">
+              <i
+                class="fa-solid fa-location-dot text-[#0f5c54]"
+                aria-hidden="true"
+              ></i>
+              Yên Nghĩa, Hà Đông, Hà Nội
+            </span>
+          </div>
+
+          <!-- Dải xanh đậm vát chéo bên phải -->
+          <div
+            class="relative flex items-center gap-5 bg-[#0f5c54] px-6 py-2 text-xs text-white"
+            style="
+              clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+              padding-left: 36px;
+            "
+          >
+            <span class="inline-flex items-center gap-1.5">
+              <i
+                class="fa-solid fa-phone-volume text-emerald-200"
+                aria-hidden="true"
+              ></i>
+              Hỗ trợ tư vấn
+              <strong class="font-bold tracking-wide text-white"
+                >024 7300 8866</strong
+              >
+            </span>
+            <span class="h-3.5 w-px bg-white/25" aria-hidden="true"></span>
+            <span class="inline-flex items-center gap-1.5">
+              <i
+                class="fa-solid fa-truck-medical text-emerald-200"
+                aria-hidden="true"
+              ></i>
+              Cấp cứu
+              <strong class="font-bold tracking-wide text-white"
+                >1900 1234</strong
+              >
+            </span>
+
+            <span class="h-3.5 w-px bg-white/25" aria-hidden="true"></span>
+
+            <RouterLink
+              v-if="canBook"
+              to="/patient/booking"
+              class="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/10 px-3 py-1 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0f5c54]"
+            >
+              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+              Đặt lịch khám
+            </RouterLink>
+
+            <div
+              class="topbar-auth-links flex items-center gap-3 text-xs font-medium text-white"
+            >
+              <template v-if="!auth.isAuthenticated">
+                <RouterLink
+                  to="/register"
+                  class="transition hover:text-emerald-200"
+                  >Đăng ký</RouterLink
+                >
+                <span class="opacity-40">|</span>
+                <RouterLink
+                  to="/login"
+                  class="font-semibold transition hover:text-emerald-200"
+                  >Đăng nhập</RouterLink
+                >
+              </template>
+              <template v-else>
+                <UserMenu variant="public" />
+              </template>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Header chính -->
-    <header
-      class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur"
-    >
-      <div
-        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
-      >
-        <RouterLink
-          to="/"
-          class="flex items-center gap-2 text-xl font-bold text-slate-950"
+      <!-- Thanh Navigation chính màu trắng tinh -->
+      <div class="border-b border-slate-200/80 bg-white">
+        <div
+          class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
         >
-          <span
-            class="inline-flex h-10 w-10 items-center justify-center rounded-md bg-primary-600 text-white"
-          >
-            <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
-          </span>
-          Med<span class="text-primary-600">Book</span>
-        </RouterLink>
-
-        <button
-          class="rounded-md p-2 text-slate-700 md:hidden"
-          type="button"
-          aria-label="Mở menu"
-          @click="open = !open"
-        >
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
-        </button>
-
-        <nav class="hidden items-center gap-6 md:flex" aria-label="Chính">
           <RouterLink
-            v-for="item in publicNav"
-            :key="item.to"
-            :to="item.to"
-            class="text-sm font-medium text-slate-700 hover:text-primary-700"
+            to="/"
+            class="flex shrink-0 items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-900"
           >
-            {{ item.label }}
+            <span
+              class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0f5c54] text-white shadow-sm"
+            >
+              <i class="fa-solid fa-heart-pulse text-lg" aria-hidden="true"></i>
+            </span>
+            <div class="leading-tight">
+              <span>Med<span class="text-[#0f5c54]">Book</span></span>
+              <span
+                class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400"
+                >Hospital</span
+              >
+            </div>
           </RouterLink>
-        </nav>
 
-        <div class="hidden items-center gap-3 md:flex">
-          <RouterLink
-            v-if="canBook"
-            to="/patient/booking"
-            class="inline-flex items-center rounded-md bg-primary-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-primary-700"
+          <button
+            class="rounded-md p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+            type="button"
+            aria-label="Mở menu"
+            @click="open = !open"
           >
-            <i class="fa-solid fa-calendar-plus mr-1.5" aria-hidden="true"></i
-            >Đặt lịch
-          </RouterLink>
-          <UserMenu variant="public" />
+            <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+          </button>
+
+          <nav class="hidden items-center gap-7 md:flex" aria-label="Chính">
+            <RouterLink
+              v-for="item in publicNav"
+              :key="item.to"
+              :to="item.to"
+              class="relative py-2 text-[14px] font-medium text-slate-700 transition hover:text-[#0f5c54]"
+              active-class="text-[#0f5c54] font-semibold after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-[#0f5c54]"
+            >
+              {{ item.label }}
+            </RouterLink>
+          </nav>
+
+          <!-- Nút tìm kiếm tròn giống ảnh mẫu -->
+          <div class="hidden items-center gap-2.5 md:flex">
+            <RouterLink
+              to="/doctors"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-[#0f5c54] hover:bg-[#0f5c54] hover:text-white"
+              title="Tìm bác sĩ / chuyên khoa"
+              aria-label="Tìm bác sĩ hoặc chuyên khoa"
+            >
+              <i
+                class="fa-solid fa-magnifying-glass text-xs"
+                aria-hidden="true"
+              ></i>
+            </RouterLink>
+          </div>
         </div>
       </div>
 
+      <!-- Menu Mobile -->
       <nav
         v-if="open"
-        class="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+        class="border-b border-slate-200 bg-white px-4 py-3 md:hidden"
         aria-label="Di động"
       >
         <RouterLink
           v-for="item in publicNav"
           :key="item.to"
           :to="item.to"
-          class="block rounded px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+          class="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-[#0f5c54]"
           @click="open = false"
         >
           {{ item.label }}
@@ -100,30 +168,50 @@
       <slot />
     </main>
 
+    <!-- Nút gọi nhanh nổi góc dưới màn hình -->
+    <a
+      href="tel:19001234"
+      class="fixed bottom-6 left-6 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg shadow-rose-600/30 transition hover:scale-105 hover:bg-rose-700"
+      title="Gọi hotline 1900 1234"
+      aria-label="Gọi hotline 1900 1234"
+    >
+      <i class="fa-solid fa-phone-volume text-lg" aria-hidden="true"></i>
+    </a>
+
+    <RouterLink
+      v-if="canBook"
+      to="/patient/booking"
+      class="fixed bottom-6 right-6 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0f5c54] text-white shadow-lg shadow-[#0f5c54]/30 transition hover:scale-105 hover:bg-[#0b4741]"
+      title="Đặt lịch khám nhanh"
+      aria-label="Đặt lịch khám nhanh"
+    >
+      <i class="fa-solid fa-calendar-plus text-lg" aria-hidden="true"></i>
+    </RouterLink>
+
     <!-- Footer chuẩn hóa -->
-    <footer class="bg-slate-950 text-slate-300">
+    <footer class="bg-[#0b2e2b] text-slate-300">
       <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <RouterLink
               to="/"
-              class="inline-flex items-center gap-2 text-xl font-bold text-white"
+              class="inline-flex items-center gap-2.5 text-xl font-bold text-white"
             >
               <span
-                class="inline-flex h-10 w-10 items-center justify-center rounded-md bg-primary-600 text-white"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white"
               >
                 <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
               </span>
               MedBook
             </RouterLink>
-            <p class="mt-4 max-w-sm text-sm leading-6">
+            <p class="mt-4 max-w-sm text-sm leading-6 text-slate-300/90">
               Đặt lịch khám trực tuyến, theo dõi lịch hẹn, kết quả khám, đơn
               thuốc và tư vấn bác sĩ ở cùng một nơi.
             </p>
             <RouterLink
               v-if="canBook"
               to="/patient/booking"
-              class="mt-6 inline-flex items-center rounded-md bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700"
+              class="mt-6 inline-flex items-center rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500"
               data-test="footer-booking"
             >
               <i class="fa-solid fa-calendar-plus mr-2" aria-hidden="true"></i
@@ -142,9 +230,10 @@
               <li v-for="item in publicNav" :key="item.to">
                 <RouterLink
                   :to="item.to"
-                  class="hover:text-white hover:underline"
-                  >{{ item.label }}</RouterLink
+                  class="transition hover:text-white hover:underline"
                 >
+                  {{ item.label }}
+                </RouterLink>
               </li>
             </ul>
           </nav>
@@ -160,9 +249,10 @@
               <li v-for="item in accountNav" :key="item.to">
                 <RouterLink
                   :to="item.to"
-                  class="hover:text-white hover:underline"
-                  >{{ item.label }}</RouterLink
+                  class="transition hover:text-white hover:underline"
                 >
+                  {{ item.label }}
+                </RouterLink>
               </li>
             </ul>
           </nav>

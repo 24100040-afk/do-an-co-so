@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.phenikaa.cse702051.medbook.exception.BadRequestException;
-import com.phenikaa.cse702051.medbook.exception.NotFoundException;
+import com.phenikaa.cse702051.medbook.exception.ResourceNotFoundException;
 import com.phenikaa.cse702051.medbook.model.User;
 import com.phenikaa.cse702051.medbook.model.User2fa;
 import com.phenikaa.cse702051.medbook.repository.User2faRepository;
@@ -48,7 +48,7 @@ public class TwoFactorService {
     @Transactional
     public Map<String, Object> setup(Long userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new NotFoundException("Không tìm thấy tài khoản người dùng."));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tài khoản người dùng."));
 
         String secret = generateBase32Secret();
         User2fa entity = user2faRepository.findByUserId(userId)

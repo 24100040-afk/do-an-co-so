@@ -28,31 +28,31 @@ public class TwoFactorController {
 
     private Long requireUserId(HttpServletRequest request) {
         JwtClaims claims = (JwtClaims) request.getAttribute(JwtAuthenticationFilter.CLAIMS_ATTRIBUTE);
-        if (claims == null || claims.userId() == null) {
-            throw new UnauthorizedException("Yêu cầu chưa được xác thực! Vui lòng đăng nhập.");
+        if (claims == null || claims.user().userId() == null) {
+            throw new UnauthorizedException("YĂªu cáº§u chÆ°a Ä‘Æ°á»£c xĂ¡c thá»±c! Vui lĂ²ng Ä‘Äƒng nháº­p.");
         }
-        return claims.userId();
+        return claims.user().userId();
     }
 
     @GetMapping("/status")
-    public ResponseEntity> status(HttpServletRequest request) {
+    public ResponseEntity<Map<String, Object>> status(HttpServletRequest request) {
         return ResponseEntity.ok(twoFactorService.getStatus(requireUserId(request)));
     }
 
     @PostMapping("/setup")
-    public ResponseEntity> setup(HttpServletRequest request) {
+    public ResponseEntity<Map<String, Object>> setup(HttpServletRequest request) {
         return ResponseEntity.ok(twoFactorService.setup(requireUserId(request)));
     }
 
     @PostMapping("/enable")
-    public ResponseEntity> enable(
+    public ResponseEntity<Map<String, Object>> enable(
             HttpServletRequest request,
             @RequestBody Map<String, String> body) {
         return ResponseEntity.ok(twoFactorService.enable(requireUserId(request), body.get("code")));
     }
 
     @PostMapping("/disable")
-    public ResponseEntity> disable(
+    public ResponseEntity<Map<String, Object>> disable(
             HttpServletRequest request,
             @RequestBody Map<String, String> body) {
         return ResponseEntity.ok(twoFactorService.disable(requireUserId(request), body.get("code")));
