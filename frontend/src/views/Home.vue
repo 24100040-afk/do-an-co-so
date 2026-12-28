@@ -1,8 +1,9 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import axios from "axios";
 import PublicLayout from "@/layouts/PublicLayout.vue";
+import { catalogApi } from "@/api/catalog";
+import { formatCurrency } from "@/utils/formatters";
 
 const router = useRouter();
 
@@ -10,10 +11,10 @@ const services = ref([]);
 const loadingServices = ref(true);
 
 const SERVICE_IMAGES = [
-  "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
   "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
-  "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
-  "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80",
 ];
 
 const specialties = [
@@ -58,7 +59,7 @@ const highlights = [
 
 const formatPrice = (price) => {
   if (!price && price !== 0) return "Liên hệ";
-  return new Intl.NumberFormat("vi-VN").format(price) + " đ";
+  return formatCurrency(price);
 };
 
 const getServiceImage = (index) => {
@@ -68,10 +69,12 @@ const getServiceImage = (index) => {
 const fetchFeaturedServices = async () => {
   try {
     loadingServices.value = true;
-    const res = await axios.get("/api/v1/services");
-    const data = Array.isArray(res.data)
-      ? res.data
-      : res.data?.content || res.data?.data || [];
+    const response = await catalogApi.services.list({ status: "ACTIVE" });
+    const data = Array.isArray(response?.content)
+      ? response.content
+      : Array.isArray(response)
+        ? response
+        : [];
     services.value = data.slice(0, 4);
   } catch (err) {
     console.error("Lỗi tải dịch vụ nổi bật:", err);
@@ -83,9 +86,9 @@ const fetchFeaturedServices = async () => {
 
 const goToBooking = (serviceId = null) => {
   if (serviceId) {
-    router.push({ path: "/booking", query: { serviceId } });
+    router.push({ path: "/patient/booking", query: { serviceId } });
   } else {
-    router.push("/booking");
+    router.push("/patient/booking");
   }
 };
 
