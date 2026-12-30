@@ -46,7 +46,7 @@ public class SecurityConfig {
      * {@code 'unsafe-inline'}; script nội tuyến vẫn bị cấm. {@code blob:} để xem trước và tải tệp đính kèm.
      */
     static final String DEFAULT_CONTENT_SECURITY_POLICY = "default-src 'self'; script-src 'self'; "
-            + "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; "
+            + "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; "
             + "connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; "
             + "form-action 'self'; frame-ancestors 'none'";
 
