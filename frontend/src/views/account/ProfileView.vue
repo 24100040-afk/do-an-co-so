@@ -106,22 +106,41 @@
           </BaseButton>
         </div>
 
-        <!-- Bước nhập mã OTP để bật 2FA -->
+        <!-- Bước quét mã QR / nhập mã OTP để bật 2FA -->
         <div
           v-else-if="!twoFa.enabled && twoFa.secretKey"
           class="mt-5 space-y-4 rounded-md border border-slate-200 bg-slate-50 p-4"
         >
           <p class="text-sm text-slate-700">
-            1. Mở ứng dụng <strong>Google Authenticator</strong>, chọn
-            <em>Nhập khóa thiết lập</em> và dán mã bí mật bên dưới:
+            1. Mở ứng dụng <strong>Google Authenticator</strong> hoặc
+            <strong>Authy</strong>, chọn <em>Quét mã QR</em> bên dưới (hoặc
+            <em>Nhập khóa thiết lập</em> thủ công):
           </p>
+
+          <!-- Hiển thị mã QR -->
+          <div
+            v-if="qrCodeDataUrl"
+            class="flex flex-col items-center rounded-md border border-slate-200 bg-white p-4 sm:w-fit"
+          >
+            <img
+              :src="qrCodeDataUrl"
+              alt="Mã QR thiết lập 2FA"
+              class="h-44 w-44"
+            />
+            <p class="mt-2 text-xs text-slate-500">
+              Quét mã bằng Google Authenticator hoặc Authy
+            </p>
+          </div>
+
           <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-500">Mã bí mật (nhập tay):</span>
             <code
-              class="rounded bg-white px-3 py-2 font-mono text-sm font-semibold text-slate-900 border border-slate-300"
+              class="rounded border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm font-semibold text-slate-900"
             >
               {{ twoFa.secretKey }}
             </code>
           </div>
+
           <div class="max-w-xs">
             <BaseInput
               id="twofa-enable-code"
@@ -143,7 +162,7 @@
             <BaseButton
               type="button"
               variant="secondary"
-              @click="twoFa.secretKey = ''"
+              @click="cancelTwoFaSetup"
               >Hủy</BaseButton
             >
           </div>
@@ -180,6 +199,7 @@
 
 <script setup>
 import { onMounted, reactive, ref } from "vue";
+import QRCode from "qrcode";
 import BaseButton from "@/components/ui/BaseButton.vue";
 import BaseInput from "@/components/ui/BaseInput.vue";
 import DashboardLayout from "@/layouts/DashboardLayout.vue";
@@ -193,10 +213,18 @@ const error = ref("");
 const success = ref("");
 
 const twoFa = reactive({ enabled: false, secretKey: "", otpAuthUrl: "" });
+const qrCodeDataUrl = ref("");
 const twoFaCode = ref("");
 const twoFaLoading = ref(false);
 const twoFaError = ref("");
 const twoFaSuccess = ref("");
+
+function cancelTwoFaSetup() {
+  twoFa.secretKey = "";
+  twoFa.otpAuthUrl = "";
+  qrCodeDataUrl.value = "";
+  twoFaCode.value = "";
+}
 
 async function loadTwoFaStatus() {
   try {
@@ -212,12 +240,20 @@ async function startTwoFaSetup() {
   twoFaLoading.value = true;
   twoFaError.value = "";
   twoFaSuccess.value = "";
+  qrCodeDataUrl.value = "";
   try {
     const res = await http.post("/auth/2fa/setup");
     const data = res?.data ?? res;
     twoFa.secretKey = data?.secretKey || "";
     twoFa.otpAuthUrl = data?.otpAuthUrl || "";
     twoFaCode.value = "";
+
+    if (twoFa.otpAuthUrl) {
+      qrCodeDataUrl.value = await QRCode.toDataURL(twoFa.otpAuthUrl, {
+        width: 200,
+        margin: 1,
+      });
+    }
   } catch (err) {
     twoFaError.value = apiErrorMessage(err);
   } finally {
@@ -236,6 +272,8 @@ async function enableTwoFa() {
     const data = res?.data ?? res;
     twoFa.enabled = true;
     twoFa.secretKey = "";
+    twoFa.otpAuthUrl = "";
+    qrCodeDataUrl.value = "";
     twoFaCode.value = "";
     twoFaSuccess.value =
       data?.message || "Đã bật xác thực 2 lớp (2FA) thành công.";
