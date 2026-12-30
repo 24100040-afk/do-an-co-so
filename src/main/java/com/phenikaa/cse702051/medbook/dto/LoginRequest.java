@@ -17,4 +17,7 @@ public class LoginRequest {
 
     @NotBlank(message = "Mật khẩu không được để trống")
     private String password;
+
+    // Mã OTP 6 chữ số (chỉ bắt buộc khi tài khoản đã bật 2FA)
+    private String otpCode;
 }
